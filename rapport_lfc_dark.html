@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Liverpool FC — Dashboard Analytique</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{--bg:#0c1f3a;--panel:#0e274a;--text:#e8f0ff;--muted:#a8b6d8;--card-radius:18px;--shadow:0 12px 26px rgba(0,0,0,.35)}
+  html,body{background:linear-gradient(180deg,var(--bg) 0%, #0b1b32 100%); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;}
+  .container-xxl{max-width:1280px}
+  .panel{background:radial-gradient(120% 120% at 0% 0%, #10305d 0%, var(--panel) 55%, #0c2343 100%); border:1px solid rgba(255,255,255,.06); border-radius:var(--card-radius); box-shadow:var(--shadow)}
+  .kpi{min-height:130px} .kpi h3{font-weight:800;font-size:40px;margin:0} .kpi small{color:var(--muted)}
+  .chip{display:inline-flex;gap:.5rem;align-items:center;border-radius:999px;padding:.35rem .75rem;font-size:.9rem;border:1px solid rgba(255,255,255,.16)}
+  .img-card{padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+  .img-card img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+  .title-small{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+  .switch .btn{border-radius:999px;border:1px solid rgba(255,255,255,.12);color:#c7d2f2;background:transparent}
+  .switch .btn.active{background:linear-gradient(135deg,#1e88e5 0%, #5c6bc0 100%); color:white; border-color:transparent}
+  .footer{color:#a6b3d4}
+</style>
+</head>
+<body>
+<div class="container-xxl py-4 py-lg-5">
+
+  <div class="d-flex flex-wrap align-items-end justify-content-between mb-4">
+    <div>
+      <div class="title-small">Liverpool FC</div>
+      <h1 class="fw-bold">Dashboard Analytique</h1>
+      <div class="text-secondary">Analyse globale & comparatif Domicile / Extérieur</div>
+    </div>
+    <div class="switch btn-group" role="group">
+      <button class="btn btn-sm active" data-view="global">🌍 Global</button>
+      <button class="btn btn-sm" data-view="domicile">🏠 Domicile</button>
+      <button class="btn btn-sm" data-view="exterieur">🚍 Extérieur</button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="row g-3 g-lg-4 mb-3">
+    <div class="col-md-4">
+      <div class="panel p-4 kpi">
+        <div class="d-flex justify-content-between">
+          <small class="title-small">Buts marqués (total)</small><span class="chip">⚽ Attaque</span>
+        </div>
+        <h3>96</h3>
+        <small>Moyenne par match : 4.38</small>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="panel p-4 kpi">
+        <div class="d-flex justify-content-between">
+          <small class="title-small">Buts encaissés (total)</small><span class="chip">🛡️ Défense</span>
+        </div>
+        <h3>50</h3>
+        <small>Diff. buts moyenne : 2.1</small>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="panel p-4 kpi">
+        <div class="d-flex justify-content-between">
+          <small class="title-small">Possession moyenne</small><span class="chip">🔁 Contrôle</span>
+        </div>
+        <h3>54.8%</h3>
+        <small>Tirs cadrés totaux : 248</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lignes de graphes -->
+  <div class="row g-3 g-lg-4">
+    <div class="col-lg-8">
+      <div class="panel p-3 p-lg-4">
+        <div class="d-flex align-items-baseline justify-content-between mb-2">
+          <div><div class="title-small">Série temporelle</div><h5 class="mb-0">Buts marqués — Chronologie</h5></div>
+          <div class="text-end"><div class="title-small">Période</div><div class="text-secondary">Derniers matchs (dataset)</div></div>
+        </div>
+        <div class="img-card" style="height:360px"><img id="img-timeseries" alt="Timeseries buts"></div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="panel p-3 p-lg-4 mb-3">
+        <div class="title-small mb-1">Répartition des résultats</div>
+        <div class="img-card" style="height:220px"><img id="img-repartition" alt="Répartition résultats"></div>
+      </div>
+      <div class="panel p-3 p-lg-4">
+        <div class="title-small mb-1">Domicile vs Extérieur (moyenne buts)</div>
+        <div class="img-card" style="height:220px"><img id="img-homeaway" alt="Home vs Away"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 g-lg-4 mt-1">
+    <div class="col-12">
+      <div class="panel p-3 p-lg-4">
+        <div class="d-flex align-items-baseline justify-content-between mb-2">
+          <div><div class="title-small">Comparatif par adversaire</div><h5 class="mb-0">Moy. buts marqués vs encaissés (tri attaque)</h5></div>
+        </div>
+        <div class="img-card" style="height:360px"><img id="img-adv" alt="Par adversaire"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <a href="dashboard_tables.xlsx" class="btn btn-outline-info btn-sm">📑 Export Excel</a>
+    <a href="kpi_resume.csv" class="btn btn-outline-light btn-sm">📄 Export KPI (CSV)</a>
+  </div>
+
+  <div class="mt-5 text-center footer">Rapport généré — <b>Python · Pandas · Matplotlib</b>. Thème sombre “pro”.</div>
+</div>
+
+<script>
+  // Correspond aux noms EXACTS présents dans ton dossier (accents inclus)
+  const IMG_MAP = {
+    global: {
+      repartition: "01_repartition_resultats.png",
+      homeaway:   "02_domicile_exterieur_buts.png",
+      adv:        "03_adv_attack_defense.png",
+      timeseries: "04_timeseries_buts_marques.png"
+    },
+    domicile: {
+      repartition: "01_repartition_resultats_domicile.png",
+      homeaway:   "02_domicile_exterieur_buts_domicile.png",
+      adv:        "03_adv_attack_defense_domicile.png",
+      timeseries: "04_timeseries_buts_marques_domicile.png"
+    },
+    exterieur: {
+      repartition: "01_repartition_resultats_extérieur.png",
+      homeaway:   "02_domicile_exterieur_buts_extérieur.png",
+      adv:        "03_adv_attack_defense_extérieur.png",
+      timeseries: "04_timeseries_buts_marques_extérieur.png"
+    }
+  };
+
+  function setView(view){
+    const m = IMG_MAP[view];
+    document.getElementById('img-repartition').src = m.repartition;
+    document.getElementById('img-homeaway').src    = m.homeaway;
+    document.getElementById('img-adv').src         = m.adv;
+    document.getElementById('img-timeseries').src  = m.timeseries;
+    document.querySelectorAll('.switch .btn').forEach(b=>b.classList.remove('active'));
+    document.querySelector(`.switch .btn[data-view="${view}"]`).classList.add('active');
+  }
+  setView('global');
+  document.querySelectorAll('.switch .btn').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+</script>
+
+</body></html>

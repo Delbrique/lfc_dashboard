@@ -1,0 +1,64 @@
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Rapport Liverpool FC (Global + Home/Away)</title>
+  <style>
+    body { font-family: Arial; margin:40px; }
+    .img-row { display:flex; gap:20px; margin-bottom:40px; }
+    .img-row img { border:1px solid #ccc; padding:5px; background:#f9f9f9; }
+  </style>
+</head>
+<body>
+  <h1>📊 Rapport Data Analyst — Liverpool FC</h1>
+
+  <h2>1. Indicateurs clés</h2>
+  <ul>
+    <li>Total buts marqués : 96</li>
+    <li>Total buts encaissés : 50</li>
+    <li>Moyenne buts marqués : 4.38</li>
+    <li>Possession moyenne (%) : 54.8</li>
+    <li>Résultats : {'Victoire': 13, 'Défaite': 13, 'Nul': 4}</li>
+  </ul>
+
+  <h2>2. Visualisations (Global vs Home/Away)</h2>
+
+  <h3>Répartition des résultats</h3>
+  <div class="img-row">
+    <img src="01_repartition_resultats.png" width="300">
+    <img src="01_repartition_resultats_domicile.png" width="300">
+    <img src="01_repartition_resultats_exterieur.png" width="300">
+  </div>
+
+  <h3>Domicile vs Extérieur</h3>
+  <div class="img-row">
+    <img src="02_domicile_exterieur_buts.png" width="300">
+    <img src="02_domicile_exterieur_buts_domicile.png" width="300">
+    <img src="02_domicile_exterieur_buts_exterieur.png" width="300">
+  </div>
+
+  <h3>Attaque/Défense par adversaire</h3>
+  <div class="img-row">
+    <img src="03_adv_attack_defense.png" width="400">
+    <img src="03_adv_attack_defense_domicile.png" width="400">
+    <img src="03_adv_attack_defense_exterieur.png" width="400">
+  </div>
+
+  <h3>Chronologie buts</h3>
+  <div class="img-row">
+    <img src="04_timeseries_buts_marques.png" width="400">
+    <img src="04_timeseries_buts_marques_domicile.png" width="400">
+    <img src="04_timeseries_buts_marques_exterieur.png" width="400">
+  </div>
+
+  <h2>3. Exports disponibles</h2>
+  <ul>
+    <li><a href="dashboard_tables.xlsx">📑 Export Excel complet</a></li>
+    <li><a href="kpi_resume.csv">📄 Export CSV KPI résumé</a></li>
+  </ul>
+
+  <p style="margin-top:50px; font-size:12px; color:gray;">
+    Rapport généré automatiquement avec Python + Pandas + Matplotlib.
+  </p>
+</body>
+</html>
